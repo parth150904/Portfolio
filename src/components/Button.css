@@ -1,0 +1,86 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease,
+    transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.btn--sm {
+  padding: 0.625rem 1.15rem;
+  font-size: var(--text-sm);
+}
+
+.btn--md {
+  padding: 0.85rem 1.5rem;
+  font-size: var(--text-sm);
+}
+
+.btn--lg {
+  padding: 0.95rem 1.75rem;
+  font-size: var(--text-base);
+}
+
+.btn--primary {
+  background: var(--accent-lime);
+  color: #090A0D;
+  box-shadow: 0 10px 26px -12px rgba(184, 255, 77, 0.7);
+}
+
+@media (hover: hover) {
+  .btn--primary:hover {
+    background: #c7ff70;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px -12px rgba(184, 255, 77, 0.85);
+  }
+}
+
+.btn--secondary {
+  background: color-mix(in oklab, var(--bg-card) 86%, transparent);
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+@media (hover: hover) {
+  .btn--secondary:hover {
+    border-color: var(--accent-purple);
+    background: color-mix(in oklab, var(--bg-elevated) 92%, transparent);
+    transform: translateY(-2px);
+  }
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+
+@media (hover: hover) {
+  .btn--outline:hover {
+    border-color: var(--accent-lime);
+    color: var(--accent-lime);
+  }
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover,
+  .btn:active {
+    transform: none;
+  }
+}

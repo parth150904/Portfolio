@@ -1,0 +1,15 @@
+.project-preview {
+  position: relative;
+  aspect-ratio: 16 / 9.3;
+  inline-size: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+}
+
+.project-preview__svg {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

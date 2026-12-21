@@ -1,0 +1,123 @@
+.project-modal {
+  margin: auto;
+  inline-size: min(92dvw, 40rem);
+  max-block-size: min(88dvh, 46rem);
+  padding: 0;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-secondary);
+  color: var(--text-main);
+  box-shadow: var(--shadow-float);
+  overflow-y: auto;
+}
+
+.project-modal[open] {
+  display: block;
+}
+
+.project-modal::backdrop {
+  background: rgba(5, 6, 9, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+.project-modal__inner {
+  display: grid;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.project-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.project-modal__heading-group {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.project-modal__title {
+  font-size: var(--text-2xl);
+  font-weight: 800;
+  line-height: 1.18;
+}
+
+.project-modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .project-modal__close:hover {
+    border-color: var(--accent-lime);
+    color: var(--accent-lime);
+  }
+}
+
+.project-modal__status-row {
+  display: flex;
+  align-items: center;
+}
+
+.project-modal__summary {
+  font-size: var(--text-base);
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+.project-modal__block {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.project-modal__subhead {
+  color: var(--text-main);
+}
+
+.project-modal__list {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.project-modal__list-item {
+  position: relative;
+  padding-inline-start: 1.15rem;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.project-modal__list-item::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.55em;
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: var(--accent-lime);
+}
+
+.project-modal__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1px solid var(--border-subtle);
+}
+
+.project-modal__pending {
+  color: var(--text-muted);
+  line-height: 1.5;
+}

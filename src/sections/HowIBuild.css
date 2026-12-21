@@ -1,0 +1,48 @@
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.process-card {
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+  padding: 1.35rem;
+}
+
+.process-card__step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: fit-content;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-purple-soft);
+  background: color-mix(in oklab, var(--accent-purple) 10%, var(--bg-secondary));
+  color: var(--accent-purple);
+}
+
+.process-card__title {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.28;
+}
+
+.process-card__desc {
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+@media (max-width: 1120px) {
+  .process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .process-grid {
+    grid-template-columns: 1fr;
+  }
+}
