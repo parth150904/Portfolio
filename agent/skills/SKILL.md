@@ -21,14 +21,49 @@ Do not behave like an agent that only generates code. You must inspect, plan, im
 
 ## 2. DOCUMENTATION AUTHORITY
 
-Before starting any development task, inspect and follow these documents:
+Before starting any development task, follow the documentation reading order:
 
-1. `PRD.md` — Product requirements.
-2. `DESIGN.md` — Approved design system and visual direction.
-3. `ARCHITECTURE.md` — Technical architecture and folder structure.
-4. `RULES.md` — Development and quality rules.
-5. `PHASE.md` — Development roadmap.
-6. `MEMORY.md` — Current project state and previous decisions.
+```text
+MEMORY.md
+    ↓
+PHASE.md
+    ↓
+PRD.md
+    ↓
+DESIGN.md
+    ↓
+ARCHITECTURE.md
+    ↓
+RULES.md
+    ↓
+docs/project-reference/README.md
+    ↓
+docs/project-reference/PROJECT_INDEX.md
+    ↓
+Relevant Project README.md
+    ↓
+Relevant Project Source Code
+```
+
+Primary portfolio docs (located in `Document/`):
+
+1. `MEMORY.md` — Current project state and previous decisions.
+2. `PHASE.md` — Development roadmap.
+3. `PRD.md` — Product requirements.
+4. `DESIGN.md` — Approved design system and visual direction.
+5. `ARCHITECTURE.md` — Technical architecture and folder structure.
+6. `RULES.md` — Development and quality rules.
+
+### Project Reference Documentation (`docs/project-reference/`)
+
+Whenever working on a portfolio project card, project detail popup, or case study:
+
+1. Read `docs/project-reference/README.md`.
+2. Read `docs/project-reference/PROJECT_INDEX.md`.
+3. Open the relevant project's `README.md` in `docs/project-reference/<project>/`.
+4. Inspect the original project source code when necessary.
+5. Never mix details between different projects or invent features not backed by documentation/code.
+6. Keep `docs/project-reference/` private to development—do not import it into the React bundle (`src/`).
 
 ### Documentation rules
 

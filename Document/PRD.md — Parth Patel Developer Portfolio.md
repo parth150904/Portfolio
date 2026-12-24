@@ -85,10 +85,10 @@ Smooth and subtle by default. Avoid excessive movement and performance-heavy eff
 Initially support 3–4 project cards.
 
 Priority projects:
-- QR Restaurant Ordering System.
-- AI Sharing Platform.
-- AI Voiceover Concept.
-- Other portfolio project or concept only when its actual status is clearly represented.
+- QR Restaurant Ordering System (WhatTheMenu).
+- CarShare — AI-Powered Ride-Sharing Platform.
+- Smart City Web Portal (Academic Project).
+- Smart Auction India.
 
 Each project may contain:
 - Name.

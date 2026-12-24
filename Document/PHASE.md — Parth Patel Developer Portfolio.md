@@ -81,13 +81,14 @@ Tasks:
 - [x] Create project data structure.
 - [x] Build reusable project cards.
 - [x] Add QR Restaurant Ordering System (`WhatTheMenu` with live Vercel & GitHub links).
-- [x] Add AI Sharing Platform.
-- [x] Add Smart Auction India (`In Development` status).
-- [x] Add AI Voiceover Concept (`Concept` status).
+- [x] Add CarShare — AI-Powered Ride-Sharing Platform (`AI-Sharing-Platform` repo, `In Development`).
+- [x] Add Smart City Web Portal (`Academic Project` with PHP/MySQL stack and GitHub repo link).
+- [x] Add Smart Auction India (`In Development` Phase-1 buyer release with GitHub repo link).
+- [x] Build detailed 10-section case studies in `ProjectModal.jsx` verified against project READMEs & source code.
 - [x] Add bespoke architectural SVG project previews (`ProjectPreview.jsx`).
 - [x] Add technology tags.
 - [x] Add accurate project statuses.
-- [x] Verify known project links (`WhatTheMenu` live & repo links); remaining project URLs pending publication.
+- [x] Verify known project links (`WhatTheMenu` live & repo links, `AI Sharing Platform` repo link, `Smart Auction India` repo link, `Smart City Web Portal` repo link); live deployments for in-development/academic projects remain pending or unverified.
 
 **Completion criteria:** Projects are clear, attractive, and accurately represented.
 
@@ -184,4 +185,4 @@ Do not begin these features until the MVP is completed and tested.
 
 ## Current Progress
 
-The React + Vite MVP has completed the Approach 1 interviewer-first refactor (`About` elevated below Hero, commercial `Services` removed, verified Email/GitHub/LinkedIn/Google Drive resume links stored in `src/data/profile.js`, `WhatTheMenu` verified links wired), passing ESLint (`0` errors), Vitest (`10/10` tests), and `vite build`. Live Chrome DevTools browser verification and approval for `three` remain pending.
+The React + Vite MVP has completed the Approach 1 interviewer-first refactor and full 10-section project case studies (`QR Restaurant Ordering System`, `CarShare — AI-Powered Ride-Sharing Platform`, `Smart City Web Portal`, `Smart Auction India` verified against project READMEs and source code), passing ESLint (`0` errors), Vitest (`10/10` tests), and `vite build`. Live Chrome DevTools browser verification and approval for `three` remain pending.

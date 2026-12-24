@@ -4,6 +4,8 @@ import { ProjectPreview } from './ProjectPreview';
 import './ProjectCard.css';
 
 export function ProjectCard({ project, onSelect }) {
+  const tags = project.cardTags || [];
+
   return (
     <article className="project-card surface-card surface-card--interactive">
       <div className="project-card__media">
@@ -24,7 +26,7 @@ export function ProjectCard({ project, onSelect }) {
 
       <div className="project-card__footer">
         <ul className="project-card__tags" aria-label={`${project.title} technologies`}>
-          {project.technologies.map((tech) => (
+          {tags.map((tech) => (
             <li key={tech} className="project-card__tag mono-label">
               {tech}
             </li>
@@ -35,7 +37,7 @@ export function ProjectCard({ project, onSelect }) {
           <div className="project-card__links">
             {project.liveUrl ? (
               <a
-                className="project-card__ext-link"
+                className="project-card__ext-link touch-target"
                 href={project.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -46,7 +48,7 @@ export function ProjectCard({ project, onSelect }) {
             ) : null}
             {project.sourceUrl ? (
               <a
-                className="project-card__ext-link"
+                className="project-card__ext-link touch-target"
                 href={project.sourceUrl}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -63,7 +65,7 @@ export function ProjectCard({ project, onSelect }) {
           className="project-card__action"
           onClick={() => onSelect(project)}
         >
-          <span>Project Details</span>
+          <span>View Project Details</span>
           <ArrowRightIcon size={16} />
         </button>
       </div>

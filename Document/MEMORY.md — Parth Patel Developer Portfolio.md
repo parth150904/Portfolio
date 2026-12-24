@@ -76,7 +76,7 @@ Fonts:
 1. Header and navigation (`About`, `Work`, `Stack`, `Process`, `Contact` + `Get in Touch`).
 2. Hero with 3D laptop visual.
 3. About & Interviewer Snapshot (elevated directly below Hero).
-4. Featured projects (`WhatTheMenu`, `AI Sharing Platform`, `Smart Auction India`, `AI Voiceover Concept`).
+4. Featured projects (`QR Restaurant Ordering System` / WhatTheMenu, `CarShare — AI-Powered Ride-Sharing Platform`, `Smart City Web Portal`, `Smart Auction India`).
 5. Technology stack.
 6. How I Build (`#how-i-build` — replaces commercial Services section).
 7. Contact (one-click Copy Email, verified links, Quick Inquiry Note).
@@ -89,14 +89,14 @@ Priority projects:
 ### QR Restaurant Ordering System (WhatTheMenu)
 Live project hosted at `https://whats-on-the-menu.vercel.app/` with source code at `https://github.com/codifires/WhatTheMenu`.
 
-### AI Sharing Platform
-An AI-related sharing and discovery platform currently in development. Describe only implemented functionality.
+### CarShare — AI-Powered Ride-Sharing Platform
+A peer-to-peer ride-sharing and carpooling web application (PHP, MySQL, Leaflet.js, Google Gemini function calling & fare estimation, PHPMailer) hosted at `https://github.com/parth150904/AI-Sharing-Platform` (`In Development` — planned security & transaction hardening documented).
 
 ### Smart Auction India
-An online auction platform project currently in development. Do not invent features or links until verified.
+A full-stack online auction platform in `c:\SAI\` (`In Development`, Phase-1 buyer-only release with Express 5, Mongoose 8, Socket.IO bidding, ₹100 Razorpay EMD holds, and admin portal; seller self-service & Phase-2 buyer KYC intentionally gated at 403), repository at `https://github.com/parth150904/SAI`.
 
-### AI Voiceover Concept
-An early-stage AI voiceover concept. Do not present it as a finished product unless verified.
+### Smart City Web Portal
+An academic full-stack PHP and MySQL web portal for Smart City Kalol, Gujarat, with source repository at `https://github.com/parth150904/smart_city`. Identify clearly as an academic/learning project without claiming production readiness.
 
 ## 7. Documentation Files
 
@@ -108,6 +108,8 @@ The project documentation set:
 - `RULES.md` — development and quality rules.
 - `PHASE.md` — implementation roadmap.
 - `MEMORY.md` — project decisions and progress.
+- `docs/project-reference/README.md` & `PROJECT_INDEX.md` — internal reference index and unmodified original `README.md` files for `what-the-menu`, `ai-sharing-platform` (`CarShare`), `smart-city`, and `smart-auction-india`.
+- `docs/deployment/` — `README.md`, `HOSTING_PLAN.md`, `DEPLOYMENT_STATUS.md`, `ENVIRONMENT_VARIABLES.md`, and `DEMO_GUIDE.md` covering free-tier hosting, env placeholders, security gates, and demo scripts.
 
 Keep these documents aligned when project requirements or implementation decisions change.
 
@@ -144,7 +146,11 @@ Keep these documents aligned when project requirements or implementation decisio
 - [ ] Evaluate and obtain user approval before installing `three` / React Three Fiber for scroll-driven WebGL 3D.
 - [ ] Test responsive behavior in live browser (unit tests passed; Chrome DevTools MCP blocked by missing `DevToolsActivePort`).
 - [x] Verified Email (`patelparth15504@gmail.com`), GitHub (`https://github.com/parth150904`), LinkedIn (`https://www.linkedin.com/in/patelparth1509/`), and Google Drive Resume direct-download link stored in `src/data/profile.js`.
-- [x] Applied Approach 1 interviewer-first portfolio refactor (`docs/superpowers/specs/2026-12-21-interviewer-first-portfolio-design.md`): removed `Services.jsx`/`services.js`, elevated `About` below `Hero`, reframed `Header`/`Hero`/`Contact` for recruiters & hiring managers, and synced docs.
+- [x] Removed unbuilt `AI Voiceover Concept` and added `Smart City Web Portal` (`Academic Project`, PHP/MySQL stack, `https://github.com/parth150904/smart_city`).
+- [x] Created `docs/project-reference/` with `README.md`, `PROJECT_INDEX.md`, and verbatim copies of all 4 project `README.md` files (`what-the-menu`, `ai-sharing-platform` = `CarShare`, `smart-city`, `smart-auction-india`) plus updated `agent/skills/SKILL.md` reading order.
+- [x] Built detailed 10-section technical case studies in `src/data/projects.js` and `ProjectModal.jsx`, corrected CarShare identity (`CarShare — AI-Powered Ride-Sharing Platform`), and verified source code across all 4 repositories (`c:\SAI\` + shallow temp clones of `WhatTheMenu`, `CarShare`, `smart_city`).
+- [x] Created `vercel.json` and `docs/deployment/` (`README.md`, `HOSTING_PLAN.md`, `DEPLOYMENT_STATUS.md`, `ENVIRONMENT_VARIABLES.md`, `DEMO_GUIDE.md`) with verified free-tier hosting plans and security prerequisites; live hosting actions remain blocked on provider account logins/dashboard setup and Smart City / CarShare security fixes.
+- [x] Added CarShare Railway live URL (`https://ai-sharing-platform-production-ebdf3029.up.railway.app/`) to `liveUrl` in `src/data/projects.js` (`ai-sharing-platform`), while keeping status as `In Development` due to planned SQL hardening; `HTTP 200 OK` serves a Railway edge Cloudflare Turnstile browser check (`429` occurs on non-browser HTTP clients).
 
 **Verified Checks:**
 - `npm run lint` (`eslint src`): PASS (0 errors, 0 warnings).

@@ -95,10 +95,10 @@ Supporting text: "A selection of real projects that solve real problems."
 
 Initial project content:
 
-1. QR Restaurant Ordering System.
-2. AI Sharing Platform.
-3. AI Voiceover Concept.
-4. Portfolio Builder concept, only if the project is genuinely available to show.
+1. QR Restaurant Ordering System (WhatTheMenu).
+2. CarShare — AI-Powered Ride-Sharing Platform.
+3. Smart City Web Portal (Academic Project).
+4. Smart Auction India.
 
 Do not represent concepts or unfinished projects as completed products.
 

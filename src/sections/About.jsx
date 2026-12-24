@@ -80,22 +80,37 @@ export function About() {
 
           <InfoPanel title="Active Portfolio Scope" accent="purple">
             <ul className="about-project-list">
-              {projects.slice(0, 3).map((project) => (
+              {projects.map((project) => (
                 <li key={project.id} className="about-project-list__item">
                   <div className="about-project-list__top">
                     <span className="about-project-list__name">{project.title}</span>
                     <span className="about-project-list__status mono-label">{project.status}</span>
                   </div>
-                  {project.liveUrl ? (
-                    <a
-                      className="about-project-list__link mono-label"
-                      href={project.liveUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>Live Deployment</span>
-                      <ArrowUpRightIcon size={13} />
-                    </a>
+                  {(project.liveUrl || project.sourceUrl) ? (
+                    <div className="about-project-list__links">
+                      {project.liveUrl ? (
+                        <a
+                          className="about-project-list__link mono-label"
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>Live Deployment</span>
+                          <ArrowUpRightIcon size={13} />
+                        </a>
+                      ) : null}
+                      {project.sourceUrl ? (
+                        <a
+                          className="about-project-list__link mono-label"
+                          href={project.sourceUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>GitHub Repo</span>
+                          <ArrowUpRightIcon size={13} />
+                        </a>
+                      ) : null}
+                    </div>
                   ) : null}
                 </li>
               ))}

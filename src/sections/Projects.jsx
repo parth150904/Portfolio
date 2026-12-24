@@ -16,7 +16,7 @@ export function Projects() {
           eyebrow="Featured Work"
           title="Things I've Built"
           accentWord="Built"
-          description="A selection of real projects and active concepts focused on solving practical problems with clean full-stack architecture."
+          description="Full-stack web applications, AI integrations, and academic builds—select any project to explore its full architecture and engineering case study."
         />
 
         <div className="projects-grid">

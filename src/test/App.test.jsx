@@ -4,7 +4,6 @@ import React from 'react';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import App from '../App';
 import { profile, toDirectDownloadUrl } from '../data/profile';
-import { projects } from '../data/projects';
 
 function mockMatchMedia(matchesReducedMotion) {
   window.matchMedia = vi.fn().mockImplementation((query) => ({
@@ -125,28 +124,141 @@ describe('Parth Patel Portfolio', () => {
     expect(fallbackScene).toHaveAttribute('data-fallback-reason', 'prefers-reduced-motion');
   });
 
-  it('renders featured projects including WhatTheMenu verified links and opens project details dialog', () => {
+  it('renders all four verified project cards, excludes AI Voiceover Concept, and opens full case studies', () => {
     render(<App />);
 
-    projects.forEach((project) => {
-      expect(screen.getByRole('heading', { level: 3, name: project.title })).toBeInTheDocument();
-    });
+    expect(screen.queryByText(/AI Voiceover Concept/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/AI prompt/i)).not.toBeInTheDocument();
+
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'QR Restaurant Ordering System' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 3,
+        name: 'CarShare — AI-Powered Ride-Sharing Platform',
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Smart City Web Portal' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 3, name: 'Smart Auction India' })
+    ).toBeInTheDocument();
 
     const workSection = document.getElementById('work');
-    const liveDemoLink = within(workSection).getByRole('link', { name: /Live Demo/i });
-    expect(liveDemoLink).toHaveAttribute('href', 'https://whats-on-the-menu.vercel.app/');
-    const githubLink = within(workSection).getByRole('link', { name: /GitHub/i });
-    expect(githubLink).toHaveAttribute('href', 'https://github.com/codifires/WhatTheMenu');
+    expect(within(workSection).getByText('Academic Project')).toBeInTheDocument();
+    expect(
+      within(workSection).getAllByText('In Development')
+    ).toHaveLength(2);
+    const liveDemoHrefs = within(workSection)
+      .getAllByRole('link', { name: /Live Demo/i })
+      .map((link) => link.getAttribute('href'));
+    expect(liveDemoHrefs).toEqual([
+      'https://whats-on-the-menu.vercel.app/',
+      'https://ai-sharing-platform-production-ebdf3029.up.railway.app/',
+    ]);
 
-    const detailButtons = screen.getAllByRole('button', { name: /Project Details/i });
-    expect(detailButtons).toHaveLength(projects.length);
+    const githubHrefs = within(workSection)
+      .getAllByRole('link', { name: /GitHub/i })
+      .map((link) => link.getAttribute('href'));
+    expect(githubHrefs).toEqual([
+      'https://github.com/codifires/WhatTheMenu',
+      'https://github.com/parth150904/AI-Sharing-Platform',
+      'https://github.com/parth150904/smart_city',
+      'https://github.com/parth150904/SAI',
+    ]);
 
+    const aboutSection = document.getElementById('about');
+    expect(
+      within(aboutSection)
+        .getAllByRole('link', { name: /GitHub Repo/i })
+        .map((link) => link.getAttribute('href'))
+    ).toEqual([
+      'https://github.com/codifires/WhatTheMenu',
+      'https://github.com/parth150904/AI-Sharing-Platform',
+      'https://github.com/parth150904/smart_city',
+      'https://github.com/parth150904/SAI',
+    ]);
+
+    const detailButtons = screen.getAllByRole('button', { name: /View Project Details/i });
+    expect(detailButtons).toHaveLength(4);
+
+    // 1. WhatTheMenu case study
     fireEvent.click(detailButtons[0]);
-
     const dialog = screen.getByRole('dialog');
     expect(dialog).toHaveAttribute('open');
-    expect(within(dialog).getByText(projects[0].summary)).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole('heading', { level: 1, name: 'QR Restaurant Ordering System' })
+    ).toBeInTheDocument();
+    expect(within(dialog).getByText('01 / Overview')).toBeInTheDocument();
+    expect(within(dialog).getByText('04 / How It Works')).toBeInTheDocument();
+    expect(within(dialog).getByText('05 / Key Features')).toBeInTheDocument();
+    expect(within(dialog).getByText('06 / Technical Architecture')).toBeInTheDocument();
+    expect(within(dialog).getByText('07 / Technology Stack')).toBeInTheDocument();
+    expect(within(dialog).getByText('08 / Development Challenges')).toBeInTheDocument();
+    expect(within(dialog).getByText('09 / What I Learned')).toBeInTheDocument();
+    expect(within(dialog).getByRole('link', { name: /Live Demo/i })).toHaveAttribute(
+      'href',
+      'https://whats-on-the-menu.vercel.app/'
+    );
+    expect(within(dialog).getByRole('link', { name: /GitHub Repository/i })).toHaveAttribute(
+      'href',
+      'https://github.com/codifires/WhatTheMenu'
+    );
+    fireEvent.click(within(dialog).getByRole('button', { name: /Close project details/i }));
+    expect(dialog).not.toHaveAttribute('open');
 
+    // 2. CarShare case study
+    fireEvent.click(detailButtons[1]);
+    expect(
+      within(dialog).getByRole('heading', {
+        level: 1,
+        name: 'CarShare — AI-Powered Ride-Sharing Platform',
+      })
+    ).toBeInTheDocument();
+    expect(within(dialog).getByText(/Multilingual Function-Calling AI Chatbot/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/AI Fair-Price Estimator/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Leaflet\.js & OpenStreetMap/i)).toBeInTheDocument();
+    expect(within(dialog).getByRole('link', { name: /GitHub Repository/i })).toHaveAttribute(
+      'href',
+      'https://github.com/parth150904/AI-Sharing-Platform'
+    );
+    expect(within(dialog).getByRole('link', { name: /Live Demo/i })).toHaveAttribute(
+      'href',
+      'https://ai-sharing-platform-production-ebdf3029.up.railway.app/'
+    );
+    fireEvent(dialog, new Event('close'));
+    expect(dialog).not.toHaveAttribute('open');
+
+    // 3. Smart City Web Portal case study
+    fireEvent.click(detailButtons[2]);
+    expect(
+      within(dialog).getByRole('heading', { level: 1, name: 'Smart City Web Portal' })
+    ).toBeInTheDocument();
+    expect(within(dialog).getByText(/AdminLTE 3 & DataTables/i)).toBeInTheDocument();
+    expect(within(dialog).getByText(/Citizen Showcase, Places & Events/i)).toBeInTheDocument();
+    expect(within(dialog).getByRole('link', { name: /GitHub Repository/i })).toHaveAttribute(
+      'href',
+      'https://github.com/parth150904/smart_city'
+    );
+    expect(within(dialog).queryByRole('link', { name: /Live Demo/i })).not.toBeInTheDocument();
+    fireEvent.click(within(dialog).getByRole('button', { name: /Close project details/i }));
+    expect(dialog).not.toHaveAttribute('open');
+
+    // 4. Smart Auction India case study
+    fireEvent.click(detailButtons[3]);
+    expect(
+      within(dialog).getByRole('heading', { level: 1, name: 'Smart Auction India' })
+    ).toBeInTheDocument();
+    expect(within(dialog).getByText('In Development')).toBeInTheDocument();
+    expect(within(dialog).getByText(/₹100 Earnest Money Deposit \(EMD\)/i)).toBeInTheDocument();
+    expect(within(dialog).getByText('Planned')).toBeInTheDocument();
+    expect(within(dialog).getByRole('link', { name: /GitHub Repository/i })).toHaveAttribute(
+      'href',
+      'https://github.com/parth150904/SAI'
+    );
+    expect(within(dialog).queryByRole('link', { name: /Live Demo/i })).not.toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole('button', { name: /Close project details/i }));
     expect(dialog).not.toHaveAttribute('open');
   });
