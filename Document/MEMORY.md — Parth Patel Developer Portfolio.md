@@ -151,10 +151,11 @@ Keep these documents aligned when project requirements or implementation decisio
 - [x] Built detailed 10-section technical case studies in `src/data/projects.js` and `ProjectModal.jsx`, corrected CarShare identity (`CarShare — AI-Powered Ride-Sharing Platform`), and verified source code across all 4 repositories (`c:\SAI\` + shallow temp clones of `WhatTheMenu`, `CarShare`, `smart_city`).
 - [x] Created `vercel.json` and `docs/deployment/` (`README.md`, `HOSTING_PLAN.md`, `DEPLOYMENT_STATUS.md`, `ENVIRONMENT_VARIABLES.md`, `DEMO_GUIDE.md`) with verified free-tier hosting plans and security prerequisites; live hosting actions remain blocked on provider account logins/dashboard setup and Smart City / CarShare security fixes.
 - [x] Added CarShare Railway live URL (`https://ai-sharing-platform-production-ebdf3029.up.railway.app/`) to `liveUrl` in `src/data/projects.js` (`ai-sharing-platform`), while keeping status as `In Development` due to planned SQL hardening; `HTTP 200 OK` serves a Railway edge Cloudflare Turnstile browser check (`429` occurs on non-browser HTTP clients).
+- [x] Applied user-approved stack-wise scroll animations (`src/hooks/useScrollDrivenFallback.js`, `src/sections/Projects.jsx`, `src/sections/Projects.css`, `src/sections/Stack.jsx`, `src/sections/Stack.css`): sticky stacked project cards in `#work` with CSS `timeline-scope`/`view()` recede scale and `IntersectionObserver` fallback, plus pause-on-hover tech marquee and scroll-driven pillar reveals in `#stack` (all gated by `prefers-reduced-motion`).
 
 **Verified Checks:**
 - `npm run lint` (`eslint src`): PASS (0 errors, 0 warnings).
-- `npm test` (`vitest run`): PASS (10/10 tests passed in `src/test/App.test.jsx`).
+- `npm test` (`vitest run`): PASS (12/12 tests passed in `src/test/App.test.jsx`).
 - `npm run build` (`vite build`): PASS (`dist/` built cleanly).
 - 3D Decision: Current implementation uses isolated CSS 3D + SVG trails in `src/scenes/HeroScene.jsx` with `src/scenes/SceneFallback.jsx`. Upgrading to scroll-driven PBR WebGL 3D via `three` requires user approval before installation.
 

@@ -387,4 +387,44 @@ describe('Parth Patel Portfolio', () => {
     const html = fs.readFileSync(path.resolve(process.cwd(), 'index.html'), 'utf8');
     expect(html).not.toMatch(/services by Parth Patel/i);
   });
+
+  it('renders Featured Work as a 4-card sticky stack container and Tech Stack with a pause-on-hover marquee and scroll items', () => {
+    render(<App />);
+
+    const workSection = document.getElementById('work');
+    const projectStack = workSection.querySelector('.projects-stack');
+    expect(projectStack).toBeInTheDocument();
+    expect(projectStack).toHaveAttribute('data-reduced-motion', 'false');
+
+    const slots = Array.from(projectStack.querySelectorAll('.projects-stack__slot'));
+    expect(slots).toHaveLength(4);
+    slots.forEach((slot, index) => {
+      expect(slot).toHaveAttribute('data-stack-index', String(index));
+      expect(slot.style.getPropertyValue('--stack-index')).toBe(String(index));
+    });
+
+    const stackSection = document.getElementById('stack');
+    const marquee = stackSection.querySelector('.stack-marquee');
+    expect(marquee).toBeInTheDocument();
+    expect(marquee).toHaveAttribute('data-reduced-motion', 'false');
+
+    const primaryStrip = marquee.querySelector('.stack-marquee__group');
+    const cloneStrip = marquee.querySelector('.stack-marquee__clone');
+    expect(primaryStrip).toBeInTheDocument();
+    expect(cloneStrip).toHaveAttribute('aria-hidden', 'true');
+    expect(within(primaryStrip).getByText('React')).toBeInTheDocument();
+    expect(within(primaryStrip).getByText('MongoDB')).toBeInTheDocument();
+    expect(within(primaryStrip).getByText('AI Model APIs')).toBeInTheDocument();
+
+    const stackGroups = stackSection.querySelectorAll('.stack-group[data-scroll-item="true"]');
+    expect(stackGroups).toHaveLength(3);
+  });
+
+  it('marks scroll stack and tech marquee as reduced-motion when prefers-reduced-motion is reduce', () => {
+    mockMatchMedia(true);
+    render(<App />);
+
+    expect(document.querySelector('.projects-stack')).toHaveAttribute('data-reduced-motion', 'true');
+    expect(document.querySelector('.stack-marquee')).toHaveAttribute('data-reduced-motion', 'true');
+  });
 });

@@ -85,7 +85,7 @@ Heading: "Things I've Built"
 
 Supporting text: "A selection of real projects that solve real problems."
 
-* Use a responsive project card grid.
+* Use a sticky vertical card stack (`.projects-stack`) with scroll-driven scale-back depth (native CSS `view()` timelines with `IntersectionObserver` fallback and `position: static` fallback under `prefers-reduced-motion: reduce)` or short viewports), displaying horizontal 2-column project cards on desktop and stacked single-column cards on mobile.
 * Each card should have a project preview image.
 * Show project name, short description, and relevant technology tags.
 * Add a clear arrow or project details action.
@@ -104,8 +104,8 @@ Do not represent concepts or unfinished projects as completed products.
 
 ### Technology stack
 
-* Display technologies using clean icons and labels.
-* Use subtle glow or hover effects.
+* Display a pause-on-hover horizontal tech marquee strip above the grouped Technology Stack cards (wrapping into a static row under `prefers-reduced-motion: reduce`).
+* Display technologies using clean icons and labels, with subtle scroll-driven card reveals and glow/hover effects.
 * Avoid large floating 3D objects for every technology.
 * Group technologies by purpose when useful.
 

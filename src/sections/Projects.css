@@ -1,17 +1,137 @@
-.projects-grid {
+.projects-stack {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 2.25rem;
+  max-inline-size: 56rem;
+  margin-inline: auto;
+  padding-block-end: 1.5rem;
 }
 
-@media (min-width: 1180px) {
-  .projects-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+.projects-stack__slot {
+  position: sticky;
+  inset-block-start: calc(var(--header-height) + 1rem + var(--stack-index, 0) * 1rem);
+  z-index: calc(var(--stack-index, 0) + 1);
+}
+
+.projects-stack__frame {
+  transform-origin: top center;
+  will-change: translate, scale, opacity;
+}
+
+@media (min-width: 780px) {
+  .projects-stack .project-card {
+    grid-template-columns: minmax(280px, 0.95fr) 1.2fr;
+    grid-template-rows: 1fr auto;
+    column-gap: 1.5rem;
+    row-gap: 1rem;
+    padding: 1.4rem;
+  }
+
+  .projects-stack .project-card__media {
+    grid-row: 1 / -1;
+    display: flex;
+    align-items: center;
   }
 }
 
-@media (max-width: 720px) {
-  .projects-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 779px) {
+  .projects-stack {
+    gap: 1.5rem;
   }
+
+  .projects-stack__slot {
+    inset-block-start: calc(var(--header-height) + 0.65rem + var(--stack-index, 0) * 0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes project-stack-enter {
+      from {
+        opacity: 0.72;
+        translate: 0 26px;
+        scale: 0.96;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+
+    @keyframes project-stack-recede {
+      from {
+        opacity: 1;
+        scale: 1;
+      }
+      to {
+        opacity: 0.9;
+        scale: 0.945;
+      }
+    }
+
+    .projects-stack:not([data-reduced-motion='true']) {
+      timeline-scope: --project-slot-0, --project-slot-1, --project-slot-2, --project-slot-3;
+    }
+
+    .projects-stack:not([data-reduced-motion='true']) .projects-stack__slot[data-stack-index='0'] {
+      view-timeline: --project-slot-0 block;
+    }
+    .projects-stack:not([data-reduced-motion='true']) .projects-stack__slot[data-stack-index='1'] {
+      view-timeline: --project-slot-1 block;
+    }
+    .projects-stack:not([data-reduced-motion='true']) .projects-stack__slot[data-stack-index='2'] {
+      view-timeline: --project-slot-2 block;
+    }
+    .projects-stack:not([data-reduced-motion='true']) .projects-stack__slot[data-stack-index='3'] {
+      view-timeline: --project-slot-3 block;
+    }
+
+    .projects-stack:not([data-reduced-motion='true']) .projects-stack__slot[data-stack-index='0'] .projects-stack__frame {
+      animation:
+        project-stack-enter auto linear backwards,
+        project-stack-recede auto linear forwards;
+      animation-timeline: view(), --project-slot-1;
+      animation-range: entry 0% entry 60%, entry 10% entry 90%;
+    }
+
+    .projects-stack:not([data-reduced-motion='true']) .projects-stack__slot[data-stack-index='1'] .projects-stack__frame {
+      animation:
+        project-stack-enter auto linear backwards,
+        project-stack-recede auto linear forwards;
+      animation-timeline: view(), --project-slot-2;
+      animation-range: entry 0% entry 60%, entry 10% entry 90%;
+    }
+
+    .projects-stack:not([data-reduced-motion='true']) .projects-stack__slot[data-stack-index='2'] .projects-stack__frame {
+      animation:
+        project-stack-enter auto linear backwards,
+        project-stack-recede auto linear forwards;
+      animation-timeline: view(), --project-slot-3;
+      animation-range: entry 0% entry 60%, entry 10% entry 90%;
+    }
+
+    .projects-stack:not([data-reduced-motion='true']) .projects-stack__slot[data-stack-index='3'] .projects-stack__frame {
+      animation: project-stack-enter auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce), (max-height: 660px) {
+  .projects-stack__slot {
+    position: static;
+  }
+
+  .projects-stack__frame {
+    animation: none;
+  }
+}
+
+.projects-stack[data-reduced-motion='true'] .projects-stack__slot {
+  position: static;
+}
+
+.projects-stack[data-reduced-motion='true'] .projects-stack__frame {
+  animation: none;
 }

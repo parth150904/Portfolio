@@ -1,3 +1,104 @@
+.stack-marquee {
+  position: relative;
+  overflow: hidden;
+  margin-block-end: 1.75rem;
+  padding-block: 0.75rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+
+.stack-marquee__track {
+  display: flex;
+  align-items: center;
+  inline-size: max-content;
+}
+
+.stack-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline-end: 0.75rem;
+}
+
+.stack-marquee__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+
+@keyframes stack-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stack-marquee:not([data-reduced-motion='true']) .stack-marquee__track {
+    animation: stack-marquee-scroll 28s linear infinite;
+  }
+
+  .stack-marquee:hover .stack-marquee__track,
+  .stack-marquee:focus-within .stack-marquee__track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+    padding-inline: 0.75rem;
+  }
+
+  .stack-marquee__track {
+    inline-size: 100%;
+    animation: none;
+  }
+
+  .stack-marquee__group {
+    flex-wrap: wrap;
+    padding-inline-end: 0;
+  }
+
+  .stack-marquee__clone {
+    display: none;
+  }
+}
+
+.stack-marquee[data-reduced-motion='true'] {
+  mask-image: none;
+  -webkit-mask-image: none;
+  padding-inline: 0.75rem;
+}
+
+.stack-marquee[data-reduced-motion='true'] .stack-marquee__track {
+  inline-size: 100%;
+  animation: none;
+}
+
+.stack-marquee[data-reduced-motion='true'] .stack-marquee__group {
+  flex-wrap: wrap;
+  padding-inline-end: 0;
+}
+
+.stack-marquee[data-reduced-motion='true'] .stack-marquee__clone {
+  display: none;
+}
+
 .stack-groups {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -9,6 +110,36 @@
   gap: 1.35rem;
   align-content: start;
   padding: 1.5rem;
+  will-change: translate, scale, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes stack-pillar-reveal {
+      from {
+        opacity: 0.65;
+        translate: 0 24px;
+        scale: 0.96;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+
+    .stack-group {
+      animation: stack-pillar-reveal auto linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-group {
+    animation: none;
+  }
 }
 
 .stack-group__header {
